@@ -2556,6 +2556,11 @@ crate_cmvlc_fetch_dt(struct Crate *a_crate,
 		a_in_remain--;
 		(*a_in_used)++;
 
+		if (a_crate->is_free_running) {
+			/* No event counter for free-running. */
+			continue;
+		}
+
 		/* The data (event counter) looked good.
 		 * Now check the value.
 		 */
